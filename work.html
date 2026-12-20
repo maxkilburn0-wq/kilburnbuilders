@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilburn Builders: his work</title>
+<meta name="claude:search" content="Photo gallery of building jobs by Kilburn Builders, a bricklayer and builder in Herne Bay, Kent: patios, garden walls and more, grouped by job with photos you can tap to enlarge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ede3,#1b1412);--paper:light-dark(#fffaf3,#261c19);--ink:light-dark(#22160f,#f3e9df);--muted:light-dark(#6b5a4e,#c2b2a6);
+--brick:light-dark(#a33a22,#c4512f);--brick-d:#7a2716;--deep:#3a1a12;--mortar:light-dark(#e3d6c6,#3b2d27);
+--vis:#ffd21f;--vis-ink:#2a2100;--sea:#2f7fa3;--line:light-dark(#dccdbb,#43332c);--todo:#fff0a0;--todo-ink:#5a4600;
+--disp:"Big Shoulders Display","Impact","Arial Narrow",sans-serif;--body:"Work Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:26px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.todo{background:var(--todo);color:var(--todo-ink);padding:0 .35em;border-radius:4px;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font:700 17px var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.vis{background:var(--vis);color:var(--vis-ink)}
+.btn.ghost{border-color:currentColor;color:inherit;background:none}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--vis);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:900 26px var(--disp);text-decoration:none;margin-right:auto}
+.logo svg{width:34px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+nav .btn{min-height:44px;font-size:15px;padding:0 16px}
+@media(max-width:700px){nav .links,nav .btn{display:none}nav{padding-block:12px}}
+
+/* hero */
+.hero{padding-inline:max(clamp(20px,5vw,60px),calc((100% - 1240px)/2)) !important;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,9vw,112px);text-transform:uppercase;margin-bottom:.25em}
+.hero h1 span{display:block;color:var(--vis)}
+.hero p{font-size:19px;color:#f1dfd3}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hero .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}
+.hero .facts li{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:15px}
+.scene{border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.scene{order:-1}}
+
+/* tape */
+.tape{background:repeating-linear-gradient(-45deg,var(--vis) 0 26px,#1c1a14 26px 52px);height:18px}
+
+/* services */
+.services .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,var(--brick) 0 46px,var(--mortar) 46px 50px)}
+.svc h3{margin-top:8px}
+.svc p{font-size:16px;color:var(--muted);margin:0}
+.svc .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--brick)}
+@media(max-width:600px){.services .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.svc{padding:16px 12px 12px}.svc h3{font-size:20px}.svc p{font-size:14px}.svc .tag{display:none}}
+.note{margin-top:20px;font-size:15px;color:var(--muted)}
+
+/* size scale */
+.scale{background:var(--brick);color:#fff}
+.scale p{color:#fbe3da}
+.rows{display:grid;gap:10px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.row b{font-family:var(--disp);font-size:22px;letter-spacing:.01em}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+
+/* steps */
+.steps ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0}
+.steps li{padding:20px 22px;border-left:6px solid var(--brick);background:var(--paper)}
+.steps li:nth-child(even){background:var(--mortar)}
+.steps li b{display:block;font:900 28px var(--disp);color:var(--brick);margin-bottom:4px}
+
+/* about + area */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.area{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.area ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0;list-style:none}
+.area li{background:var(--mortar);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.area li.home{background:var(--brick);color:#fff}
+
+/* quote */
+.quote{background:var(--deep);color:#fff}
+.quote p{color:#f1dfd3}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px;max-width:860px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,textarea,select{font:16px var(--body);padding:12px;border-radius:8px;border:2px solid #6b4a3e;background:#fffaf3;color:#22160f;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+.out{grid-column:1/-1;display:none;background:#fffaf3;color:#22160f;border-radius:10px;padding:18px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 var(--body);margin:8px 0 12px}
+.contact{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.contact div{font-size:15px;color:#f1dfd3}
+.contact strong{display:block;font:900 30px var(--disp);color:#fff}
+
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--paper);color:var(--ink);width:min(100%,460px);border-radius:16px 16px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+@media(min-width:701px){.sheet{align-items:center}.sheet>div{border-radius:16px}}
+.sheet .num{font:900 40px var(--disp);margin:6px 0 4px;user-select:all;-webkit-user-select:all}
+.sheet .acts{display:grid;gap:10px;margin-top:16px}
+.sheet .btn.ghost{color:var(--ink)}
+footer{background:#140c09;color:#c9b6aa;font-size:15px}
+.callbar{display:none}
+@media(max-width:700px){.callbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--deep);box-shadow:0 -6px 20px rgba(0,0,0,.25)}.callbar a{flex:1}body{padding-bottom:76px}}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.story{max-width:920px;margin:24px auto 0}
+#work h2,#work h2+p{text-align:center;margin-inline:auto;max-width:44em}
+#work .gh{justify-content:center}#work .st-cap,#work .fill{text-align:center;margin-inline:auto}
+.gal{justify-content:safe center}
+.st-frame{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#2a1a14;box-shadow:0 14px 40px rgba(0,0,0,.2);touch-action:pan-y}
+.st-shot{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease}
+.st-shot.on{opacity:1}
+.st-shot img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.st-shot .bg{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.15)}
+.st-shot .fg{object-fit:contain}
+.st-count{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:14px}
+.st-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--vis);color:var(--vis-ink);font:700 22px var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#st-prev{left:12px}#st-next{right:12px}
+.st-steps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.st-steps button{width:100%;min-height:52px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:10px;font:600 14px var(--body);cursor:pointer;padding:6px 4px;line-height:1.2;position:relative;overflow:hidden}
+.st-steps button b{display:block;font:900 18px var(--disp)}
+.st-steps button[aria-current="step"]{background:var(--ink);color:#fff}
+.st-steps button.done{background:rgba(0,0,0,.08)}
+.st-cap{margin:12px 0 0;font-size:16px;min-height:1.5em}
+@media(max-width:600px){.st-steps{gap:5px}.st-steps button{font-size:11px;min-height:48px;padding:4px 2px}.st-steps button b{font-size:16px}.st-nav{width:42px;height:42px}}
+.fill{font-size:13px;color:var(--muted);margin-top:10px}
+/* work */
+.work{background:var(--mortar)}
+.gh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px}
+.gh h3{margin:0}
+.gh div{display:flex;gap:8px}
+.gh button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 12px;scrollbar-width:thin}
+.ph{flex:0 0 min(78vw,300px);scroll-snap-align:start;margin:0;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .25s}
+.ph:hover{transform:translateY(-4px)}
+.ph img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block}
+.ph figcaption{padding:12px 14px;font-weight:600;font-size:15px}
+.ph figcaption span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.ph.slot{border:2px dashed var(--muted);background:none;display:flex;flex-direction:column}
+.ph.slot div{aspect-ratio:4/3;display:grid;place-items:center;color:var(--muted);font:900 30px var(--disp)}
+/* hero motion */
+.gull{animation:fly 18s linear infinite}
+.gull.g2{animation-duration:24s;animation-delay:-9s}
+@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(680px)}}
+.waves{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(14px)}}
+.bub{animation:bub 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bub{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.trowel{animation:trow 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes trow{to{transform:rotate(-8deg)}}
+.svc{transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@keyframes drop{0%{transform:translateY(-110px) rotate(-8deg);opacity:0}50%{opacity:1}70%{transform:translateY(3px) rotate(0)}86%{transform:translateY(-2px)}100%{transform:none;opacity:1}}
+.b{animation:drop .6s cubic-bezier(.3,.7,.4,1) both;transform-box:fill-box;transform-origin:center bottom}
+.late{animation:land .6s cubic-bezier(.3,1.3,.5,1) both}
+.lvl{--from:translateY(-90px)}.trw{--from:translateX(160px)}.bed{--from:scaleX(0);transform-box:fill-box;transform-origin:left}
+@keyframes land{from{transform:var(--from);opacity:0}to{transform:none;opacity:1}}
+.rowbg{animation:fadein .35s both}@keyframes fadein{from{opacity:0}}
+.rot{animation:spin 9s linear infinite;transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glit{animation:glit 2.4s ease-in-out infinite alternate}.glit:nth-child(odd){animation-delay:-1.2s}
+@keyframes glit{to{opacity:.15}}
+
+/* gallery page */
+.ghead,main{padding-inline:max(5vw,16px)}main{padding-block:clamp(36px,6vw,64px)}
+.ghead{background:var(--deep);color:#fff;padding-block:clamp(40px,7vw,80px) clamp(28px,4vw,44px)}
+.ghead h1{font-size:clamp(46px,8vw,96px);text-transform:uppercase;margin:0 0 .2em}
+.ghead h1 span{color:var(--vis)}
+.ghead p{color:#f1dfd3;font-size:18px;max-width:40em;margin:0}
+.job{margin-bottom:clamp(40px,6vw,64px)}
+.job h2{margin-bottom:.15em}
+.job>p{color:var(--muted);margin:0 0 16px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid button{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#2a1a14;aspect-ratio:4/3}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.grid button:hover img{transform:scale(1.04)}
+.grid button span{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:600 13px var(--body)}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(10,6,4,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:8px}
+.lb p{color:#fff;margin:12px 0 0;text-align:center;font-size:16px}
+.lb .x,.lb .nv{position:absolute;border:0;border-radius:50%;width:48px;height:48px;background:var(--vis);color:var(--vis-ink);font:700 22px var(--body);cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}.chips a{padding:8px 14px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}.chips a:hover{background:var(--ink);color:var(--bg)}
+.ghead .note{margin-top:14px;padding:12px 16px;border-left:4px solid var(--vis);background:rgba(255,255,255,.08);border-radius:0 8px 8px 0;color:#fff;font-weight:600}
+.back{display:inline-block;margin-top:18px;color:var(--vis);font-weight:700}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html" aria-label="Kilburn Builders home">
+    <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="#c4512f"><rect x="0" y="0" width="18" height="9" rx="1"/><rect x="21" y="0" width="19" height="9" rx="1"/><rect x="0" y="11.5" width="8" height="9" rx="1"/><rect x="11" y="11.5" width="18" height="9" rx="1"/><rect x="32" y="11.5" width="8" height="9" rx="1"/><rect x="0" y="23" width="18" height="9" rx="1"/></g><rect x="21" y="23" width="19" height="9" rx="1" fill="#ffd21f"/></svg>
+    Kilburn Builders
+  </a>
+  <div class="links"><a href="index.html#services">Services</a><a href="index.html#work">His work</a><a href="work.html" aria-current="page">Gallery</a><a href="index.html#how">How it works</a><a href="index.html#about">About</a><a href="index.html#area">Area</a></div>
+  <a class="btn vis" href="index.html#quote">Get a free quote</a>
+</nav>
+<header class="ghead">
+  <div class="wrap">
+    <h1>His <span>work</span></h1>
+    <p>Real photos from Ian's jobs: patios, walls, steps, driveways and work inside the house. Tap any photo to see it bigger.</p>
+    <p class="note">A selection of Ian's work. He takes on jobs of all sizes, including small ones, so if you don't see yours here, just ask.</p>
+    <a class="back" href="index.html">← Back to the main page</a>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap" id="jobs"></div>
+  <div class="wrap" style="text-align:center"><p>Like what you see? Visits and quotes are free.</p><a class="btn vis" href="index.html#quote">Get a free quote</a></div>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" id="lb-x" aria-label="Close">✕</button>
+  <button class="nv pv" type="button" id="lb-p" aria-label="Previous photo">←</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button class="nv nx" type="button" id="lb-n" aria-label="Next photo">→</button>
+</div>
+<div class="callbar"><a class="btn vis" href="tel:07939020386">Call Ian</a><a class="btn ghost" style="color:#fff" href="https://wa.me/447939020386" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div>
+    <strong id="sh-t">Call Ian</strong>
+    <div class="num">07939 020 386</div>
+    <div style="font-size:14px;color:var(--muted)">Any day of the week. Free visits and quotes.</div>
+    <div class="acts">
+      <a class="btn vis" href="tel:07939020386" id="sh-call">Call now</a>
+      <button class="btn vis" type="button" id="sh-copy">Copy number</button>
+      <a class="btn vis" href="https://wa.me/447939020386" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <button class="btn ghost" type="button" id="sh-x">Close</button>
+    </div>
+    <div id="sh-msg" aria-live="polite" style="margin-top:10px;font-weight:600;min-height:1.5em"></div>
+  </div>
+</div>
+<footer class="band">
+  <div class="wrap">
+    <span>Kilburn Builders · Herne Bay, Kent</span>
+    <span>07939 020 386 · kilburnbuilderskent@gmail.com</span>
+  </div>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+/* To add photos: put the file in img/ and add a line to the right group below: ["img/file.jpg","Caption"]. */
+const jobs=[
+ {title:"Porcelain patio and garden wall",text:"One job from start to finish: old slabs lifted, ground dug out, a new low brick wall built and a large porcelain patio laid.",photos:[
+  ["img/s5.jpg","Finished"],["img/patio-wall.jpg","The new garden wall"],["img/s1.jpg","Before: the old slabs"],["img/s2.jpg","Digging out"],["img/s3.jpg","New wall going in"],["img/s4.jpg","Base going down"]]},
+ {title:"New front wall and gate",text:"Before and after: the old crumbling wall and rusty gate replaced with new brickwork and a new metal gate.",photos:[
+  ["img/gate-after.jpg","After: new wall and metal gate"],["img/gate-before.jpg","Before: old wall and rusty gate"]]},
+ {title:"Patios",text:"Porcelain, sandstone and paving patios, laid level with neat joints and proper falls for drainage.",photos:[
+  ["img/p-porcelain-garden-room.jpg","Porcelain patio up to a garden room"],["img/p-porcelain-large.jpg","Large porcelain patio"],["img/p-porcelain-side.jpg","Porcelain side passage with drainage channel"],["img/p-sandstone-steps-wall.jpg","Sandstone patio with brick retaining wall and steps"],["img/p-sandstone-small.jpg","Small sandstone patio with a brick border"],["img/p-steps.jpg","Large sandstone patio with steps"],["img/p-doors.jpg","Patio and steps up to the doors"],["img/p-raised-beds.jpg","Sandstone patio with raised brick beds"],["img/sandstone.jpg","Patchwork sandstone patio"],["img/p-light.jpg","Sandstone patio"],["img/p-side-wall.jpg","Side patio with a brick retaining wall"],["img/p-side-piers.jpg","Side patio with brick piers and coping"],["img/p-grey.jpg","Grey patio with a brick edge wall"],["img/p-cleaned.jpg","Sandstone patio being cleaned off"]]},
+ {title:"Walls, fences and brickwork",text:"Front garden walls, boundary walls, fences, gates and brick repairs.",photos:[
+  ["img/w-coping-pavement.jpg","Front garden wall with stone coping"],["img/w-blue-coping.jpg","Front garden wall with blue brick coping"],["img/w-front.jpg","Front garden wall with piers"],["img/w-street.jpg","Front boundary wall"],["img/w-bay.jpg","Low front wall"],["img/w-fence.jpg","Brick wall with fence panels"],["img/d-drive.jpg","New side gate"],["img/w-gable.jpg","Brick gable end"],["img/s-path-side.jpg","Brick repair: new brickwork on the side wall"]]},
+ {title:"Steps and paths",text:"Brick steps, planters and paths.",photos:[
+  ["img/s-steps.jpg","Brick steps with stone treads"],["img/s-planters.jpg","Brick planters and steps"],["img/s-brick-steps-wall.jpg","Brick steps and retaining wall"],["img/s-path-curved.jpg","Curved sandstone path"],["img/s-path-garden.jpg","Sandstone garden path"]]},
+ {title:"Driveways and front gardens",text:"New block paving for drives and front gardens.",photos:[
+  ["img/d-front-setts.jpg","Block-paved front garden with a contrasting border"],["img/d-paving.jpg","New block-paved driveway being sealed"],["img/d-herringbone-planter.jpg","Herringbone block paving with a brick planter"],["img/d-paving-cleaned.jpg","Block-paved drive, cleaned up"]]},
+ {title:"Inside the house",text:"Exposed brick: walls and fireplaces taken back to the original brickwork.",photos:[
+  ["img/i-chimney.jpg","Chimney breast taken back to brick. The darker strip is a sealant test showing the finished colour"],["img/i-brick-wall.jpg","Wall stripped back to bare brick"]]}
+];
+const all=[];
+$('jobs').innerHTML=`<nav class="chips" aria-label="Jump to">${jobs.map((j,k)=>`<a href="#job${k}">${j.title}</a>`).join('')}</nav>`+jobs.map((j,k)=>`<section class="job" id="job${k}"><h2>${j.title}</h2><p>${j.text}</p><div class="grid">${j.photos.map(([f,c])=>{const i=all.push([f,`${j.title}: ${c}`])-1;return `<button type="button" data-i="${i}" aria-label="Enlarge: ${c}"><img src="${f}" alt="${j.title}: ${c}" loading="lazy"><span>${c}</span></button>`}).join('')}</div></section>`).join('');
+let cur=0,last=null;
+const show=i=>{cur=(i+all.length)%all.length;$('lb-img').src=all[cur][0];$('lb-img').alt=all[cur][1];$('lb-cap').textContent=all[cur][1]+`  (${cur+1} of ${all.length})`};
+const close=()=>{$('lb').classList.remove('on');last&&last.focus()};
+document.querySelectorAll('.grid button').forEach(b=>b.addEventListener('click',()=>{last=b;show(+b.dataset.i);$('lb').classList.add('on');$('lb-x').focus()}));
+$('lb-x').addEventListener('click',close);$('lb-p').addEventListener('click',()=>show(cur-1));$('lb-n').addEventListener('click',()=>show(cur+1));
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let x0=null;$('lb').addEventListener('pointerdown',e=>x0=e.clientX);$('lb').addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)show(cur+(e.clientX<x0?1:-1));x0=null});
+/* call buttons open a panel with the number, copy and WhatsApp, since some viewers block phone links */
+{
+const sh=$('sheet'),open=e=>{e.preventDefault();$('sh-msg').textContent='';sh.classList.add('on');$('sh-copy').focus()},close=()=>sh.classList.remove('on');
+document.querySelectorAll('a[href^="tel:"]:not(#sh-call)').forEach(a=>a.addEventListener('click',open));
+$('sh-x').addEventListener('click',close);
+sh.addEventListener('click',e=>{if(e.target===sh)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('sh-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('07939020386');$('sh-msg').textContent='Number copied. Paste it into your phone app.'}catch{$('sh-msg').textContent='Press and hold the number above to copy it.'}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilburn Builders</title>
+<meta name="claude:search" content="Website for a local builder and bricklayer in Herne Bay, Kent, covering small repairs through to patios and room renovations. It opens on an illustrated sunset seaside scene with a brick wall being laid in front of a pier and offshore wind turbines, then lists services, a before-and-after comparison slider, a gallery of work photos, how a job works, the area covered and a quote request form. Brick red, mortar and hi-vis yellow, like a trade van or a builder's flyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ede3,#1b1412);--paper:light-dark(#fffaf3,#261c19);--ink:light-dark(#22160f,#f3e9df);--muted:light-dark(#6b5a4e,#c2b2a6);
+--brick:light-dark(#a33a22,#c4512f);--brick-d:#7a2716;--deep:#3a1a12;--mortar:light-dark(#e3d6c6,#3b2d27);
+--vis:#ffd21f;--vis-ink:#2a2100;--sea:#2f7fa3;--line:light-dark(#dccdbb,#43332c);--todo:#fff0a0;--todo-ink:#5a4600;
+--disp:"Big Shoulders Display","Impact","Arial Narrow",sans-serif;--body:"Work Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:26px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.todo{background:var(--todo);color:var(--todo-ink);padding:0 .35em;border-radius:4px;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font:700 17px var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.vis{background:var(--vis);color:var(--vis-ink)}
+.btn.ghost{border-color:currentColor;color:inherit;background:none}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--vis);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:900 26px var(--disp);text-decoration:none;margin-right:auto}
+.logo svg{width:34px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+nav .btn{min-height:44px;font-size:15px;padding:0 16px}
+@media(max-width:700px){nav .links,nav .btn{display:none}nav{padding-block:12px}}
+
+/* hero */
+.hero{padding-inline:max(clamp(20px,5vw,60px),calc((100% - 1240px)/2)) !important;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,9vw,112px);text-transform:uppercase;margin-bottom:.25em}
+.hero h1 span{display:block;color:var(--vis)}
+.hero p{font-size:19px;color:#f1dfd3}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hero .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}
+.hero .facts li{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:15px}
+.scene{border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.scene{order:-1}}
+
+/* tape */
+.tape{background:repeating-linear-gradient(-45deg,var(--vis) 0 26px,#1c1a14 26px 52px);height:18px}
+
+/* services */
+.services .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,var(--brick) 0 46px,var(--mortar) 46px 50px)}
+.svc h3{margin-top:8px}
+.svc p{font-size:16px;color:var(--muted);margin:0}
+.svc .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--brick)}
+@media(max-width:600px){.services .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.svc{padding:16px 12px 12px}.svc h3{font-size:20px}.svc p{font-size:14px}.svc .tag{display:none}}
+.note{margin-top:20px;font-size:15px;color:var(--muted)}
+
+/* size scale */
+.scale{background:var(--brick);color:#fff}
+.scale p{color:#fbe3da}
+.rows{display:grid;gap:10px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.row b{font-family:var(--disp);font-size:22px;letter-spacing:.01em}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+
+/* steps */
+.steps ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0}
+.steps li{padding:20px 22px;border-left:6px solid var(--brick);background:var(--paper)}
+.steps li:nth-child(even){background:var(--mortar)}
+.steps li b{display:block;font:900 28px var(--disp);color:var(--brick);margin-bottom:4px}
+
+/* about + area */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.area{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.area ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0;list-style:none}
+.area li{background:var(--mortar);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.area li.home{background:var(--brick);color:#fff}
+
+/* quote */
+.quote{background:var(--deep);color:#fff}
+.quote p{color:#f1dfd3}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px;max-width:860px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,textarea,select{font:16px var(--body);padding:12px;border-radius:8px;border:2px solid #6b4a3e;background:#fffaf3;color:#22160f;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+.out{grid-column:1/-1;display:none;background:#fffaf3;color:#22160f;border-radius:10px;padding:18px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 var(--body);margin:8px 0 12px}
+.contact{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.contact div{font-size:15px;color:#f1dfd3}
+.contact strong{display:block;font:900 30px var(--disp);color:#fff}
+
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--paper);color:var(--ink);width:min(100%,460px);border-radius:16px 16px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+@media(min-width:701px){.sheet{align-items:center}.sheet>div{border-radius:16px}}
+.sheet .num{font:900 40px var(--disp);margin:6px 0 4px;user-select:all;-webkit-user-select:all}
+.sheet .acts{display:grid;gap:10px;margin-top:16px}
+.sheet .btn.ghost{color:var(--ink)}
+footer{background:#140c09;color:#c9b6aa;font-size:15px}
+.callbar{display:none}
+@media(max-width:700px){.callbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--deep);box-shadow:0 -6px 20px rgba(0,0,0,.25)}.callbar a{flex:1}body{padding-bottom:76px}}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.story{max-width:920px;margin:24px auto 0}
+#work h2,#work h2+p{text-align:center;margin-inline:auto;max-width:44em}
+#work .gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;scroll-snap-type:none;justify-content:stretch}
+#work .gal .ph{flex:none;width:auto}
+@media(max-width:900px){#work .gal{grid-template-columns:repeat(2,minmax(0,1fr))}#work .gal .ph:first-child{grid-column:1/-1}}
+#work .gh{justify-content:center}#work .st-cap,#work .fill{text-align:center;margin-inline:auto}
+.gal{justify-content:safe center}
+.st-frame{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#2a1a14;box-shadow:0 14px 40px rgba(0,0,0,.2);touch-action:pan-y}
+.st-shot{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease}
+.st-shot.on{opacity:1}
+.st-shot img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.st-shot .bg{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.15)}
+.st-shot .fg{object-fit:contain}
+.st-count{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:14px}
+.st-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--vis);color:var(--vis-ink);font:700 22px var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#st-prev{left:12px}#st-next{right:12px}
+.st-steps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.st-steps button{width:100%;min-height:52px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:10px;font:600 14px var(--body);cursor:pointer;padding:6px 4px;line-height:1.2;position:relative;overflow:hidden}
+.st-steps button b{display:block;font:900 18px var(--disp)}
+.st-steps button[aria-current="step"]{background:var(--ink);color:#fff}
+.st-steps button.done{background:rgba(0,0,0,.08)}
+.st-cap{margin:12px 0 0;font-size:16px;min-height:1.5em}
+@media(max-width:600px){.st-steps{gap:5px}.st-steps button{font-size:11px;min-height:48px;padding:4px 2px}.st-steps button b{font-size:16px}.st-nav{width:42px;height:42px}}
+.fill{font-size:13px;color:var(--muted);margin-top:10px}
+/* work */
+.work{background:var(--mortar)}
+.gh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px}
+.gh h3{margin:0}
+.gh div{display:flex;gap:8px}
+.gh button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 12px;scrollbar-width:thin}
+.ph{flex:0 0 min(78vw,300px);scroll-snap-align:start;margin:0;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .25s}
+.ph:hover{transform:translateY(-4px)}
+.ph img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block}
+.ph figcaption{padding:12px 14px;font-weight:600;font-size:15px}
+.ph figcaption span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.ph.slot{border:2px dashed var(--muted);background:none;display:flex;flex-direction:column}
+.ph.slot div{aspect-ratio:4/3;display:grid;place-items:center;color:var(--muted);font:900 30px var(--disp)}
+/* hero motion */
+.gull{animation:fly 18s linear infinite}
+.gull.g2{animation-duration:24s;animation-delay:-9s}
+@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(680px)}}
+.waves{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(14px)}}
+.bub{animation:bub 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bub{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.trowel{animation:trow 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes trow{to{transform:rotate(-8deg)}}
+.svc{transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@keyframes drop{0%{transform:translateY(-110px) rotate(-8deg);opacity:0}50%{opacity:1}70%{transform:translateY(3px) rotate(0)}86%{transform:translateY(-2px)}100%{transform:none;opacity:1}}
+.b{animation:drop .6s cubic-bezier(.3,.7,.4,1) both;transform-box:fill-box;transform-origin:center bottom}
+.late{animation:land .6s cubic-bezier(.3,1.3,.5,1) both}
+.lvl{--from:translateY(-90px)}.trw{--from:translateX(160px)}.bed{--from:scaleX(0);transform-box:fill-box;transform-origin:left}
+@keyframes land{from{transform:var(--from);opacity:0}to{transform:none;opacity:1}}
+.rowbg{animation:fadein .35s both}@keyframes fadein{from{opacity:0}}
+.rot{animation:spin 9s linear infinite;transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glit{animation:glit 2.4s ease-in-out infinite alternate}.glit:nth-child(odd){animation-delay:-1.2s}
+@keyframes glit{to{opacity:.15}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top" aria-label="Kilburn Builders home">
+    <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="#c4512f"><rect x="0" y="0" width="18" height="9" rx="1"/><rect x="21" y="0" width="19" height="9" rx="1"/><rect x="0" y="11.5" width="8" height="9" rx="1"/><rect x="11" y="11.5" width="18" height="9" rx="1"/><rect x="32" y="11.5" width="8" height="9" rx="1"/><rect x="0" y="23" width="18" height="9" rx="1"/></g><rect x="21" y="23" width="19" height="9" rx="1" fill="#ffd21f"/></svg>
+    Kilburn Builders
+  </a>
+  <div class="links"><a href="#services">Services</a><a href="#work">His work</a><a href="work.html">Gallery</a><a href="#how">How it works</a><a href="#about">About</a><a href="#area">Area</a></div>
+  <a class="btn vis" href="#quote">Get a free quote</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div>
+    <h1>Built properly. <span>Big or small.</span></h1>
+    <p>Bricklayer by trade, all-round builder by experience. From a cracked garden wall to a brand-new patio or a full room renovation, Ian does the job right, turns up when he says he will, and leaves it tidy. Now working across Herne Bay and the Kent coast.</p>
+    <div class="ctas">
+      <a class="btn vis" href="#quote">Get a free quote</a>
+      <a class="btn ghost" href="tel:07939020386">Call Ian: 07939 020 386</a>
+    </div>
+    <ul class="facts"><li>42 years in the trade</li><li>No job too small</li><li>Free visits and quotes</li><li>Open 7 days</li></ul>
+  </div>
+  <div class="scene">
+    <svg id="scene" viewBox="0 0 600 420" role="img" aria-label="A brick wall being built on the seafront at sunset, with Herne Bay pier, the sea and offshore wind turbines behind">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7da6"/><stop offset=".42" stop-color="#d79a8a"/><stop offset=".78" stop-color="#f7b57a"/><stop offset="1" stop-color="#ffdca2"/></linearGradient>
+        <radialGradient id="glow" cx="455" cy="168" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff4d2" stop-opacity=".95"/><stop offset=".18" stop-color="#ffd690" stop-opacity=".6"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7949c"/><stop offset="1" stop-color="#ffd2a2"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a77f"/><stop offset=".3" stop-color="#8d98a2"/><stop offset="1" stop-color="#2a6482"/></linearGradient>
+        <linearGradient id="shingle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c7a2"/><stop offset="1" stop-color="#b39374"/></linearGradient>
+        <linearGradient id="lit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0e05" stop-opacity=".22"/><stop offset=".55" stop-color="#2a0e05" stop-opacity="0"/><stop offset="1" stop-color="#ffcf8a" stop-opacity=".22"/></linearGradient>
+      </defs>
+      <rect width="600" height="420" fill="url(#sky)"/>
+      <rect width="600" height="200" fill="url(#glow)"/>
+      <g fill="url(#cloud)"><ellipse cx="120" cy="74" rx="70" ry="11"/><ellipse cx="160" cy="64" rx="40" ry="10"/><ellipse cx="330" cy="46" rx="56" ry="8"/><ellipse cx="560" cy="110" rx="50" ry="7"/><ellipse cx="250" cy="128" rx="44" ry="6"/></g>
+      <circle cx="455" cy="168" r="28" fill="#fff5d6"/>
+      <g id="turbines"></g>
+      <rect y="190" width="600" height="80" fill="url(#sea)"/>
+      <rect y="190" width="600" height="2.5" fill="#ffe4b4" opacity=".7"/>
+      <g id="glitter" stroke="#fff2c8" stroke-linecap="round"></g>
+      <g class="waves" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M30 214h40M140 234h60M260 222h30M520 248h50M40 252h36"/></g>
+      <g fill="none" stroke="#3b2c33" stroke-width="2.5" stroke-linecap="round"><path class="gull" d="M0 110 q7 -7 14 0 q7 -7 14 0"/><path class="gull g2" d="M0 80 q5 -5 10 0 q5 -5 10 0"/></g>
+      <!-- pier -->
+      <g fill="#584452">
+        <rect x="200" y="206" width="300" height="5"/>
+        <g id="legs"></g>
+        <rect x="470" y="186" width="62" height="22" rx="1"/>
+        <path d="M464 188l38-17 38 17z"/>
+        <rect x="498" y="164" width="6" height="9"/>
+        <rect x="480" y="193" width="9" height="8" fill="#ffd98a"/><rect x="512" y="193" width="9" height="8" fill="#ffd98a"/>
+      </g>
+      <path d="M0 268 Q150 256 300 264 T600 260 V420 H0Z" fill="url(#shingle)"/>
+      <path d="M0 268 Q150 256 300 264 T600 260" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <g id="pebbles" fill="#8e7860"></g>
+      <!-- wall -->
+      <path d="M40 380 L580 380 L540 412 L0 412Z" fill="#3a1d10" opacity=".18"/>
+      <g id="wall"></g>
+      <!-- spirit level, laid on top once the wall is built -->
+      <g transform="translate(70 222)"><g class="late lvl">
+        <rect width="180" height="18" rx="3" fill="#ffd21f"/><rect y="14" width="180" height="4" rx="2" fill="#c9a20d"/><rect width="180" height="4" rx="2" fill="#fff" opacity=".35"/>
+        <rect x="78" y="4" width="26" height="10" rx="5" fill="#9fe3c4" stroke="#2a2100" stroke-width="1.5"/><circle class="bub" cx="91" cy="9" r="3" fill="#fff"/>
+        <path d="M84 4v10M98 4v10" stroke="#2a2100" stroke-width="1"/>
+      </g></g>
+      <!-- trowel resting on the mortar bed in the gap -->
+      <g transform="translate(452 262) rotate(-10)"><g class="late trw"><g class="trowel">
+        <path d="M0 0 L74 -12 L80 12 Z" fill="#b9c2c8"/><path d="M0 0 L74 -12 L76 -4 Z" fill="#eef2f4"/>
+        <rect x="-40" y="-4" width="42" height="10" rx="5" fill="#7a4a2a"/><rect x="-40" y="-4" width="42" height="3" rx="1.5" fill="#a36a40"/>
+      </g></g></g>
+    </svg>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="services band" id="services">
+  <div class="wrap">
+    <h2>What he can do for you</h2>
+    <p>Bricklaying is the trade he started in, and years on building sites mean he can turn his hand to most of the job. Here's the kind of work he takes on.</p>
+    <div class="grid" id="svcs"></div>
+    <p class="note">Electrical and plumbing: small jobs only. For anything bigger he'll point you to a qualified electrician or plumber.</p>
+  </div>
+</section>
+
+<section class="scale band">
+  <div class="wrap">
+    <h2>No job too small. None too big.</h2>
+    <p>Lots of builders won't come out for a small repair. He will. And for the bigger jobs, like a new patio or a full room renovation, he's spent his career on building sites, so he knows how to run one.</p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="work band" id="work">
+  <div class="wrap">
+    <h2>From start to finish</h2>
+    <p>One of Ian's patio jobs, from the tired old slabs to the finished garden. Tap a stage, or swipe the photo, to go back to the start.</p>
+    <div class="story" id="story">
+      <div class="st-frame">
+        <div id="st-shots"></div>
+        <span class="st-count" id="st-count">5 / 5</span>
+        <button type="button" class="st-nav" id="st-prev" aria-label="Previous stage">←</button>
+        <button type="button" class="st-nav" id="st-next" aria-label="Next stage">→</button>
+      </div>
+      <ol class="st-steps" id="st-steps"></ol>
+      <p class="st-cap" id="st-cap" aria-live="polite"></p>
+    </div>
+    <div class="gh">
+      <h3>His work</h3>
+      <div style="display:none"><button type="button" id="prev" aria-label="Previous photos">←</button><button type="button" id="next" aria-label="Next photos">→</button></div>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="fill"><a class="btn vis" href="work.html">See all his work</a></p>
+  </div>
+</section>
+
+<section class="steps band" id="how">
+  <div class="wrap">
+    <h2>How a job works</h2>
+    <ol>
+      <li><b>Get in touch</b>Call, text or use the quote form. A photo of the job helps.</li>
+      <li><b>Free visit</b>He comes and looks at it in person, then gives you a clear, written price.</li>
+      <li><b>Booked in</b>You agree a start date. He turns up when he says he will.</li>
+      <li><b>Left tidy</b>The job's done properly and the site's cleared before he goes.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>About Kilburn Builders</h2>
+      <p>Kilburn Builders is Ian, a self-employed builder who started laying bricks at 16. That's 42 years in the trade, much of it on building sites around Bexley and south-east London, before the family moved to Herne Bay.</p>
+      <p>Now he's taking on private work directly: the jobs homeowners actually need doing, from a single wall repair to bigger builds. You deal with Ian from the first visit to the last brick, not a call centre or a chain of subcontractors.</p>
+      <p><strong>Call or text Ian on 07939 020 386.</strong></p>
+    </div>
+    <div class="area" id="area">
+      <h3>Where he works</h3>
+      <p>Based in Herne Bay, covering nearby towns.</p>
+      <ul><li class="home">Herne Bay</li><li>Whitstable</li><li>Canterbury</li><li>Margate</li><li>And villages in between</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="quote band" id="quote">
+  <div class="wrap">
+    <h2>Get a free quote</h2>
+    <p>Tell Ian what needs doing. Visits and quotes are always free. Fill this in, then send it straight to him on WhatsApp or by email.</p>
+    <form id="qf">
+      <label>Your name<input id="q-name" required autocomplete="name"></label>
+      <label>Your town or postcode<input id="q-town" autocomplete="postal-code"></label>
+      <label>Type of job
+        <select id="q-type"></select>
+      </label>
+      <label>When do you need it?
+        <select id="q-when"><option>As soon as possible</option><option>In the next month</option><option>In the next few months</option><option>Just getting prices</option></select>
+      </label>
+      <label class="full">What needs doing?<textarea id="q-desc" required placeholder="For example: about 4 metres of garden wall has cracked and is leaning"></textarea></label>
+      <div class="full">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn vis" id="wa" href="https://wa.me/447939020386" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn vis" id="em" href="mailto:kilburnbuilderskent@gmail.com">Send by email</a><button class="btn ghost" type="button" id="copy">Copy message</button><span id="copied" aria-live="polite" style="font-weight:600"></span></div>
+        <p style="margin:10px 0 0;font-size:14px">Or text it to 07939 020 386, or email kilburnbuilderskent@gmail.com</p>
+      </div>
+    </form>
+    <div class="contact">
+      <div><strong>Phone</strong><a href="tel:07939020386">07939 020 386</a></div>
+      <div><strong>Email</strong><a href="mailto:kilburnbuilderskent@gmail.com" style="overflow-wrap:anywhere">kilburnbuilderskent@gmail.com</a></div>
+      <div><strong>Hours</strong>Monday to Sunday, flexible. Just let Ian know what suits you.</div>
+    </div>
+  </div>
+</section>
+
+<div class="callbar"><a class="btn vis" href="tel:07939020386">Call Ian</a><a class="btn ghost" style="color:#fff" href="https://wa.me/447939020386" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div>
+    <strong id="sh-t">Call Ian</strong>
+    <div class="num">07939 020 386</div>
+    <div style="font-size:14px;color:var(--muted)">Any day of the week. Free visits and quotes.</div>
+    <div class="acts">
+      <a class="btn vis" href="tel:07939020386" id="sh-call">Call now</a>
+      <button class="btn vis" type="button" id="sh-copy">Copy number</button>
+      <a class="btn vis" href="https://wa.me/447939020386" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <button class="btn ghost" type="button" id="sh-x">Close</button>
+    </div>
+    <div id="sh-msg" aria-live="polite" style="margin-top:10px;font-weight:600;min-height:1.5em"></div>
+  </div>
+</div>
+<footer class="band">
+  <div class="wrap">
+    <span>Kilburn Builders · Herne Bay, Kent</span>
+    <span>07939 020 386 · kilburnbuilderskent@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+{
+const svcs=[
+ ["Brickwork","Walls, piers, garden walls, steps and new brickwork, built straight and true.","His trade"],
+ ["Wall repairs and rebuilds","Cracked, leaning or crumbling walls taken down and rebuilt properly.","Popular"],
+ ["Repointing","Old, crumbling mortar raked out and replaced to stop damp and keep walls sound.",""],
+ ["Patios, paths and driveways","New patios, paving, edging, steps and drainage, laid level and built to last.","Bigger jobs"],
+ ["Room renovations","Stripping out and renovating a room: walls, plastering, flooring prep and finishing.","Bigger jobs"],
+ ["Small jobs and repairs","The odd jobs other builders won't come out for. Fixed properly, not patched.","Small jobs"],
+ ["Garden structures","Raised beds, BBQ areas, boundary walls and bin stores.",""],
+ ["General building","Groundwork and general repairs around the house and garden.",""]
+];
+document.getElementById('svcs').innerHTML=svcs.map(([t,d,g])=>`<div class="svc"><h3>${t}</h3><p>${d}</p>${g?`<span class="tag">${g}</span>`:''}</div>`).join('');
+
+const rows=[["Small repair","Fix a few bricks or a gate pier",25],["Garden wall","Rebuild a boundary wall",50],["Room renovation","Strip out and redo a room",78],["New patio","Dig out and lay a full patio",100]];
+document.getElementById('rows').innerHTML=rows.map(([t,e,w])=>`<div class="row"><b>${t}</b><div class="bar"><i style="width:${w}%"></i><span>${e}</span></div></div>`).join('');
+
+const sel=document.getElementById('q-type');
+sel.innerHTML=svcs.map(s=>`<option>${s[0]}</option>`).join('')+'<option>Something else</option>';
+
+/* scene: pier legs, turbines, glitter, pebbles + wall */
+const NS='http://www.w3.org/2000/svg';
+const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const legs=document.getElementById('legs');
+for(let x=204;x<=496;x+=16)legs.appendChild(mk('rect',{x,y:211,width:2.5,height:20}));
+
+/* a couple of offshore wind turbines, blades turning */
+document.getElementById('turbines').innerHTML=[[70,44,9],[118,38,11],[160,34,10]].map(([x,h,sp],i)=>{const y=190-h,bl=a=>`<path d="M${x} ${y} l-1.4 -1 l1.4 -${h*.52} l1.4 ${h*.52}z" transform="rotate(${a} ${x} ${y})"/>`;
+  return `<rect x="${x-1}" y="${y}" width="2" height="${h}" fill="#f3e6dc"/><g class="rot" style="transform-origin:${x}px ${y}px;animation-duration:${sp}s;animation-delay:-${i*2}s" fill="#fbf1e8">${bl(0)}${bl(120)}${bl(240)}</g><circle cx="${x}" cy="${y}" r="1.8" fill="#fbf1e8"/>`}).join('');
+
+/* sun glitter on the water */
+document.getElementById('glitter').innerHTML=Array.from({length:12},(_,i)=>{const y=196+i*6,w=40-i*1.8+(i%3)*7,x=455+(i%2?-1:1)*i*1.5;return `<path class="glit" d="M${x-w/2} ${y}h${w}" stroke-width="${2.4-i*.1}" opacity="${.9-i*.05}"/>`}).join('');
+document.getElementById('pebbles').innerHTML=Array.from({length:40},(_,i)=>{const x=(i*97)%600,y=290+((i*53)%40)+(i%3)*30;return y<380||x<30||x>570?`<ellipse cx="${x}" cy="${y}" rx="${2+(i%3)}" ry="${1.4+(i%2)}" opacity="${.35+(i%4)*.1}"/>`:''}).join('');
+
+const wall=document.getElementById('wall');
+const W=56,H=24,G=4,x0=40,yb=380,rowsN=5,perRow=9,end=x0+perRow*(W+G)-G;
+const pal=['#b4472b','#a33a22','#c0532f','#9a3520','#b84d2c','#a9432a'];
+let n=0,lastX=end;
+for(let r=0;r<rowsN;r++){
+  const off=r%2?-(W+G)/2:0,top=r===rowsN-1,count=top?6:perRow+(r%2?1:0),y=yb-(r+1)*(H+G);
+  const rowEnd=top?x0+off+count*(W+G)-G:end;
+  const rd=`animation-delay:${200+n*45}ms`;
+  wall.appendChild(mk('rect',{x:x0-2,y:y-G,width:rowEnd-x0+4,height:H+G,fill:'#d6c8b2',class:'rowbg',style:rd}));
+  wall.appendChild(mk('rect',{x:x0-2,y:y+H-1,width:rowEnd-x0+4,height:2,fill:'#8c7c66',opacity:.5,class:'rowbg',style:rd}));
+  if(top)lastX=rowEnd;
+  for(let c=0;c<count;c++){
+    let x=x0+off+c*(W+G),w=W;
+    if(x<x0){w-=x0-x;x=x0}
+    if(x+w>end)w=end-x;
+    if(w<8)continue;
+    const g=mk('g',{class:'b',style:`animation-delay:${200+(n++)*45}ms`});
+    g.appendChild(mk('rect',{x,y,width:w,height:H,rx:1.5,fill:pal[(r*7+c*3)%6]}));
+    g.appendChild(mk('rect',{x,y,width:w,height:3.5,rx:1.5,fill:'#e48a62',opacity:.55}));
+    g.appendChild(mk('rect',{x,y:y+H-4,width:w,height:4,rx:1.5,fill:'#5e1c0e',opacity:.45}));
+    g.appendChild(mk('rect',{x:x+w-3,y,width:3,height:H,fill:'#ffcf8a',opacity:.18}));
+    for(let k=0;k<3;k++)g.appendChild(mk('circle',{cx:x+((c*17+k*23+r*11)%Math.max(w-6,4))+3,cy:y+5+((k*7+c*5)%14),r:.9,fill:'#5a1a0c',opacity:.35}));
+    wall.appendChild(g);
+  }
+}
+wall.appendChild(mk('rect',{x:x0-2,y:yb-rowsN*(H+G),width:end-x0+4,height:rowsN*(H+G),fill:'url(#lit)','pointer-events':'none',class:'late',style:'--from:none'}));
+/* fresh mortar bed waiting for the next bricks */
+const by=yb-rowsN*(H+G)+H;
+wall.appendChild(mk('rect',{x:lastX+G,y:by,width:end-lastX-G,height:5,rx:2,fill:'#e6dccb',class:'late bed'}));
+/* level and trowel arrive once the last brick lands */
+const done=200+n*45+350;
+document.querySelectorAll('#scene .late').forEach((e,i)=>e.style.animationDelay=(done+i*250)+'ms');
+
+/* quote form */
+const $=id=>document.getElementById(id);
+const msg=()=>`Hi Ian, I'd like a quote from Kilburn Builders.\n\nName: ${$('q-name').value}\nArea: ${$('q-town').value||'-'}\nJob: ${$('q-type').value}\nWhen: ${$('q-when').value}\n\n${$('q-desc').value}`;
+const ok=e=>{if($('qf').reportValidity())return true;e.preventDefault();return false};
+$('qf').addEventListener('submit',e=>e.preventDefault());
+$('wa').addEventListener('click',e=>{if(ok(e))$('wa').href='https://wa.me/447939020386?text='+encodeURIComponent(msg())});
+$('em').addEventListener('click',e=>{if(ok(e))$('em').href='mailto:kilburnbuilderskent@gmail.com?subject='+encodeURIComponent('Quote request')+'&body='+encodeURIComponent(msg())});
+$('copy').addEventListener('click',async e=>{
+  if(!ok(e))return;
+  try{await navigator.clipboard.writeText(msg());$('copied').textContent='Copied'}
+  catch{$('copied').textContent='Copy failed: please send it by WhatsApp or email'}
+});
+
+/* drawing helpers for example pictures */
+const bricks=(x0,y0,W,Hh,bw,bh,pal,skip)=>{
+  let s='';const g=Math.max(2,bw*.06),R=Math.ceil(Hh/(bh+g));
+  for(let r=0;r<R;r++){
+    const y=y0+r*(bh+g);let c=0;
+    for(let x=x0-(r%2?bw/2:0);x<x0+W;x+=bw+g,c++){
+      const a=Math.max(x,x0),b=Math.min(x+bw,x0+W);
+      if(b-a<4||(skip&&skip(r,c)))continue;
+      const f=pal[(r*7+c*3)%pal.length];
+      s+=`<rect x="${a}" y="${y}" width="${b-a}" height="${bh}" rx="2" fill="${f}"/><rect x="${a}" y="${y}" width="${b-a}" height="${bh*.18}" fill="#fff" opacity=".12"/>`;
+    }
+  }
+  return s;
+};
+const red=['#b4472b','#a33a22','#c0532f','#9a3520','#b84d2c'];
+const old=['#8a5a48','#7b4c3c','#93604b','#6f4637','#86584a'];
+const paving=(y0,cols,rows,pal,m)=>{
+  let s='';
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+    const t0=i/rows,t1=(i+1)/rows,h=t=>90+150*t,x=(t,k)=>200+(k/cols-.5)*2*h(t),y=t=>y0+(300-y0)*t;
+    s+=`<polygon points="${x(t0,j)},${y(t0)} ${x(t0,j+1)},${y(t0)} ${x(t1,j+1)},${y(t1)} ${x(t1,j)},${y(t1)}" fill="${pal[(i*5+j*3)%pal.length]}" stroke="${m}" stroke-width="2"/>`;
+  }
+  return s;
+};
+const sky=(a,b)=>`<defs><linearGradient id="s${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#s${a.slice(1)})"/>`;
+
+/* before / after */
+/* job story: start to finish */
+{
+  const st=[
+    ["Before","The old patio: worn, stained slabs that had had their day."],
+    ["Digging out","Old slabs lifted and the ground stripped back, ready for a proper base."],
+    ["New wall","The new low garden wall going in, built course by course."],
+    ["Base","Sub-base, sand and gravel down, with the brick piers built."],
+    ["Finished","New porcelain patio and garden wall, all cleared up and ready to enjoy."]
+  ];
+  const alts=["Old worn patio slabs along the side of the house before the work","Old patio slabs lifted and the ground stripped out","The new brick garden wall being built, with rubble cleared","Garden mid-build with sand and gravel piles and brick piers","The finished pale porcelain patio with the new low brick wall and lawn"];
+  $('st-shots').innerHTML=st.map((_,i)=>`<figure class="st-shot${i===st.length-1?' on':''}"><img class="bg" src="img/s${i+1}.jpg" alt="" aria-hidden="true" draggable="false"><img class="fg" src="img/s${i+1}.jpg" alt="${alts[i]}" draggable="false"></figure>`).join('');
+  $('st-steps').innerHTML=st.map(([t],i)=>`<li><button type="button" data-i="${i}"><b>${i+1}</b>${t}</button></li>`).join('');
+  const shots=[...document.querySelectorAll('.st-shot')],btns=[...document.querySelectorAll('#st-steps button')];
+  let cur=0,auto=true,timer;
+  const go=i=>{cur=(i+st.length)%st.length;
+    shots.forEach((e,k)=>e.classList.toggle('on',k===cur));
+    btns.forEach((b,k)=>{b.toggleAttribute('aria-current',k===cur);if(k===cur)b.setAttribute('aria-current','step');b.classList.toggle('done',k<cur)});
+    $('st-count').textContent=`${cur+1} / ${st.length}`;$('st-cap').textContent=st[cur][1];};
+  const stop=()=>{auto=false;clearInterval(timer)};
+  btns.forEach(b=>b.addEventListener('click',()=>{stop();go(+b.dataset.i)}));
+  $('st-prev').addEventListener('click',()=>{stop();go(cur-1)});
+  $('st-next').addEventListener('click',()=>{stop();go(cur+1)});
+  let x0=null;const fr=document.querySelector('.st-frame');
+  fr.addEventListener('pointerdown',e=>{x0=e.clientX});
+  fr.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){stop();go(cur+(e.clientX<x0?1:-1))}x0=null});
+  go(st.length-1);
+
+}
+
+/* call buttons open a panel with the number, copy and WhatsApp, since some viewers block phone links */
+{
+const sh=$('sheet'),open=e=>{e.preventDefault();$('sh-msg').textContent='';sh.classList.add('on');$('sh-copy').focus()},close=()=>sh.classList.remove('on');
+document.querySelectorAll('a[href^="tel:"]:not(#sh-call)').forEach(a=>a.addEventListener('click',open));
+$('sh-x').addEventListener('click',close);
+sh.addEventListener('click',e=>{if(e.target===sh)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('sh-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('07939020386');$('sh-msg').textContent='Number copied. Paste it into your phone app.'}catch{$('sh-msg').textContent='Press and hold the number above to copy it.'}});
+}
+/* gallery of Ian's photos */
+const photos=[
+ ["p-porcelain-garden-room","Porcelain patio","Laid right up to a garden room","Pale porcelain patio laid up to a timber garden room"],
+ ["w-coping-pavement","Front garden wall","New brickwork with stone coping","Red brick front garden wall with stone coping along the pavement"],
+ ["s-steps","Brick steps","Built with stone treads","Brick steps with stone treads leading up to a garden"],
+ ["d-front-setts","Block-paved front garden","With a contrasting border","Front garden laid in light block paving with a dark border"],
+ ["i-chimney","Exposed brick chimney breast","Darker strip shows the colour once sealed","Chimney breast taken back to bare brick, with a darker test strip of sealant showing the finished colour"]
+];
+$('gal').innerHTML=photos.map(([f,t,c,alt])=>`<figure class="ph"><img src="img/${f}.jpg" alt="${alt}" loading="lazy" width="1100" height="825" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption>${t}<span>${c}</span></figcaption></figure>`).join('');
+const gal=$('gal'),move=d=>gal.scrollBy({left:d*(gal.querySelector('.ph').offsetWidth+14),behavior:'smooth'});
+$('prev').addEventListener('click',()=>move(-1));
+$('next').addEventListener('click',()=>move(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
