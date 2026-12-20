@@ -483,7 +483,7 @@ const sky=(a,b)=>`<defs><linearGradient id="s${a.slice(1)}" x1="0" y1="0" x2="0"
     ["Finished","New porcelain patio and garden wall, all cleared up and ready to enjoy."]
   ];
   const alts=["Old worn patio slabs along the side of the house before the work","Old patio slabs lifted and the ground stripped out","The new brick garden wall being built, with rubble cleared","Garden mid-build with sand and gravel piles and brick piers","The finished pale porcelain patio with the new low brick wall and lawn"];
-  $('st-shots').innerHTML=st.map((_,i)=>`<figure class="st-shot${i===st.length-1?' on':''}"><img class="bg" src="img/s${i+1}.jpg" alt="" aria-hidden="true" draggable="false"><img class="fg" src="img/s${i+1}.jpg" alt="${alts[i]}" draggable="false"></figure>`).join('');
+  $('st-shots').innerHTML=st.map((_,i)=>`<figure class="st-shot${i===st.length-1?' on':''}"><img class="bg" src="s${i+1}.jpg" alt="" aria-hidden="true" draggable="false"><img class="fg" src="s${i+1}.jpg" alt="${alts[i]}" draggable="false"></figure>`).join('');
   $('st-steps').innerHTML=st.map(([t],i)=>`<li><button type="button" data-i="${i}"><b>${i+1}</b>${t}</button></li>`).join('');
   const shots=[...document.querySelectorAll('.st-shot')],btns=[...document.querySelectorAll('#st-steps button')];
   let cur=0,auto=true,timer;
@@ -519,7 +519,7 @@ const photos=[
  ["d-front-setts","Block-paved front garden","With a contrasting border","Front garden laid in light block paving with a dark border"],
  ["i-chimney","Exposed brick chimney breast","Darker strip shows the colour once sealed","Chimney breast taken back to bare brick, with a darker test strip of sealant showing the finished colour"]
 ];
-$('gal').innerHTML=photos.map(([f,t,c,alt])=>`<figure class="ph"><img src="img/${f}.jpg" alt="${alt}" loading="lazy" width="1100" height="825" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption>${t}<span>${c}</span></figcaption></figure>`).join('');
+$('gal').innerHTML=photos.map(([f,t,c,alt])=>`<figure class="ph"><img src="${f}.jpg" alt="${alt}" loading="lazy" width="1100" height="825" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption>${t}<span>${c}</span></figcaption></figure>`).join('');
 const gal=$('gal'),move=d=>gal.scrollBy({left:d*(gal.querySelector('.ph').offsetWidth+14),behavior:'smooth'});
 $('prev').addEventListener('click',()=>move(-1));
 $('next').addEventListener('click',()=>move(1));
